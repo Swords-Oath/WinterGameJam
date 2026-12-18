@@ -10,12 +10,12 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Ground
+  - Ground_Level1
   - Water
   - UI
-  - 
-  - 
-  - 
+  - Ground_Level2
+  - Ground_Level3
+  - Player
   - 
   - 
   - 
