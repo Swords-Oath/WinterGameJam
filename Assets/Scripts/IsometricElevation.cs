@@ -6,7 +6,7 @@ public class IsometricElevation : MonoBehaviour
     [Tooltip("Match this to your Grid's Z Cell Size (usually 1)")]
     public float zStepPerLevel = 1f;
 
-    public void SetElevation(int levelIndex, string physicsLayerName)
+    public void SetElevation(int levelIndex, string physicsLayerName, float newOffset)
     {
         // 1. Switch physics layer to collide with the new floor's walls
         int layer = LayerMask.NameToLayer(physicsLayerName);
@@ -19,5 +19,9 @@ public class IsometricElevation : MonoBehaviour
         Vector3 pos = transform.position;
         pos.z = levelIndex * zStepPerLevel;
         transform.position = pos;
+
+        //3. Update the Offset so SnowRemover placement aligns with new elevation
+        this.TryGetComponent<SnowRemover>(out var snowRemover);
+        snowRemover.SetTileOffset(newOffset);
     }
 }

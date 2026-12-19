@@ -4,13 +4,54 @@ using UnityEngine.Tilemaps;
 public class SnowRemover : MonoBehaviour
 {
     [SerializeField] public Tile snowTile;
+    [SerializeField] public Tile snowTileHighlight;
+    [SerializeField] public float tileOffset = 0.1f;
 
+    [SerializeField] private Vector3Int previousCellPos = new Vector3Int();
     [SerializeField] private Tilemap targetTilemap;
     [SerializeField] private PlayerAnimator playerAnim;
+    [SerializeField] private ItemPickup playerInventory;   
+
+    public void CheckTileInfront()
+    {
+        Vector3Int playerCell = targetTilemap.WorldToCell(transform.position);
+        Vector3Int cellInFront = playerCell + GetFacingDirection();
+
+        Vector3 targetWorld = targetTilemap.GetCellCenterWorld(cellInFront);
+        Debug.DrawLine(transform.position, targetWorld, Color.red, 3f);
+
+        Matrix4x4 matrix = Matrix4x4.TRS(new Vector3(0, tileOffset, 0), Quaternion.identity, Vector3.one);
+        if (targetTilemap.HasTile(cellInFront) && previousCellPos != Vector3Int.zero)
+        {
+            targetTilemap.SetTile(previousCellPos, snowTile);
+            targetTilemap.SetTransformMatrix(previousCellPos, matrix);
+
+            targetTilemap.SetTile(cellInFront, snowTileHighlight);
+            targetTilemap.SetTransformMatrix(cellInFront, matrix);
+
+            previousCellPos = cellInFront;
+        }
+        else if (!targetTilemap.HasTile(cellInFront) && previousCellPos != Vector3Int.zero)
+        {
+            targetTilemap.SetTile(previousCellPos, snowTile);
+            targetTilemap.SetTransformMatrix(previousCellPos, matrix);
+        }
+        else if (targetTilemap.HasTile(cellInFront) && previousCellPos == Vector3Int.zero)
+        {
+            targetTilemap.SetTile(cellInFront, snowTileHighlight);
+            targetTilemap.SetTransformMatrix(cellInFront, matrix);
+
+            previousCellPos = cellInFront;
+        }
+    }
 
     // Remove a tile at Player Position
     public void RemoveSnowTile()
     {
+        // Checks if the has players inventory space to hold more snow
+        if (!playerInventory.CheckInventorySpaceFull())
+            return; // ends if no space left
+
         Vector3Int playerCell = targetTilemap.WorldToCell(transform.position);
         Vector3Int cellInFront = playerCell + GetFacingDirection();
 
@@ -21,12 +62,18 @@ public class SnowRemover : MonoBehaviour
         if (targetTilemap.HasTile(cellInFront))
         {
             targetTilemap.SetTile(cellInFront, null);
+            previousCellPos = Vector3Int.zero;
+            playerInventory.AddSnow(1);
         }
 
     }
 
     public void AddSnowTile()
     {
+        // Checks if the player has snow to place
+        if (!playerInventory.CheckSnowSupplyEmpty())
+            return; // ends if they have now snow
+
         Vector3Int playerCell = targetTilemap.WorldToCell(transform.position);
         Vector3Int cellInFront = playerCell + GetFacingDirection();
 
@@ -37,8 +84,9 @@ public class SnowRemover : MonoBehaviour
         if (!targetTilemap.HasTile(cellInFront))
         {
             targetTilemap.SetTile(cellInFront, snowTile);
-            Matrix4x4 matrix = Matrix4x4.TRS(new Vector3(0, 0.1f, 0), Quaternion.identity, Vector3.one);
+            Matrix4x4 matrix = Matrix4x4.TRS(new Vector3(0, tileOffset, 0), Quaternion.identity, Vector3.one);
             targetTilemap.SetTransformMatrix(cellInFront, matrix);
+            playerInventory.RemoveSnow(1);
         }
 
     }
@@ -77,5 +125,10 @@ public class SnowRemover : MonoBehaviour
         }
 
         return offset;
+    }
+
+    public void SetTileOffset(float newOffset)
+    {
+        tileOffset = newOffset;
     }
 }

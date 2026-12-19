@@ -69,7 +69,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -95,7 +95,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -165,20 +165,20 @@ TextureImporter:
       name: Snowman_0
       rect:
         serializedVersion: 2
-        x: 191
-        y: 4159
-        width: 1794
-        height: 1954
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 4160
+        width: 1793
+        height: 1953
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f78805dee79a43540800000000000000
-      internalID: 4986797050018433151
+      spriteID: 2a08d1841b15d6c45879eb7db897ca7e
+      internalID: -214393053
       vertices: []
       indices: 
       edges: []
@@ -187,20 +187,20 @@ TextureImporter:
       name: Snowman_1
       rect:
         serializedVersion: 2
-        x: 2111
-        y: 4159
-        width: 1794
-        height: 1954
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2112
+        y: 4160
+        width: 1793
+        height: 1953
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c4655d7196fe4e320800000000000000
-      internalID: 2586455320667969100
+      spriteID: 1ad75b19150ca2040b329abe698e8e84
+      internalID: -1126596761
       vertices: []
       indices: 
       edges: []
@@ -209,20 +209,20 @@ TextureImporter:
       name: Snowman_2
       rect:
         serializedVersion: 2
-        x: 4159
-        y: 4159
-        width: 1794
-        height: 1954
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4160
+        y: 4160
+        width: 1792
+        height: 1953
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 9ad4d243a62514e70800000000000000
-      internalID: 9097643338360507817
+      spriteID: add67c83d50cc9a4aace8370fea80038
+      internalID: 1168070768
       vertices: []
       indices: 
       edges: []
@@ -231,20 +231,20 @@ TextureImporter:
       name: Snowman_3
       rect:
         serializedVersion: 2
-        x: 191
-        y: 2111
-        width: 1794
-        height: 1954
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 192
+        y: 2112
+        width: 1793
+        height: 1952
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7665a3803f9498360800000000000000
-      internalID: 7172345189728147047
+      spriteID: feb0fa3cc4095a748b33bd1d66baa632
+      internalID: 1708674623
       vertices: []
       indices: 
       edges: []
@@ -253,20 +253,20 @@ TextureImporter:
       name: Snowman_4
       rect:
         serializedVersion: 2
-        x: 2271
-        y: 2111
-        width: 1762
-        height: 1954
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2272
+        y: 2112
+        width: 1760
+        height: 1952
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7959dc7c079a83e10800000000000000
-      internalID: 2177676721687205271
+      spriteID: 48b156b1576e26640a2a3fa7a1fb89ca
+      internalID: 2029467677
       vertices: []
       indices: 
       edges: []
@@ -275,20 +275,20 @@ TextureImporter:
       name: Snowman_5
       rect:
         serializedVersion: 2
-        x: 4159
-        y: 2111
-        width: 1762
-        height: 1954
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 4160
+        y: 2112
+        width: 1761
+        height: 1952
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 46b195bf8b56b3230800000000000000
-      internalID: 3619598570687634276
+      spriteID: 93935cb1cc381174ca1142e111ea7b13
+      internalID: 1818474659
       vertices: []
       indices: 
       edges: []
@@ -297,20 +297,20 @@ TextureImporter:
       name: Snowman_6
       rect:
         serializedVersion: 2
-        x: 63
-        y: 63
-        width: 1762
-        height: 1954
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 64
+        y: 64
+        width: 1760
+        height: 1952
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7e8b7bc2aeb40c9c0800000000000000
-      internalID: -3909041007412922137
+      spriteID: b2fd091f9ea0a594cbfbf959d58e1b96
+      internalID: -525640394
       vertices: []
       indices: 
       edges: []
@@ -319,20 +319,20 @@ TextureImporter:
       name: Snowman_7
       rect:
         serializedVersion: 2
-        x: 2271
-        y: 63
-        width: 1762
-        height: 1954
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 2272
+        y: 64
+        width: 1760
+        height: 1952
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e3e9ee6140c2f6970800000000000000
-      internalID: 8750260997080391230
+      spriteID: 63e8355da34cbd249a08ddd1ccc1a5e9
+      internalID: 373436265
       vertices: []
       indices: 
       edges: []
@@ -341,24 +341,28 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
-    internalID: 0
+    spriteID: 0d6217e3649d4ae4e901ab718ef96711
+    internalID: 522243240
     vertices: []
     indices: 
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceOnImport
+        value: True
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":true,"gridCellCount":{"x":3.0,"y":3.0},"gridSpriteSize":{"x":2048.0,"y":2048.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.05000000074505806},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":9,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Snowman_0: 4986797050018433151
-      Snowman_1: 2586455320667969100
-      Snowman_2: 9097643338360507817
-      Snowman_3: 7172345189728147047
-      Snowman_4: 2177676721687205271
-      Snowman_5: 3619598570687634276
-      Snowman_6: -3909041007412922137
-      Snowman_7: 8750260997080391230
+      Snowman_0: -214393053
+      Snowman_1: -1126596761
+      Snowman_2: 1168070768
+      Snowman_3: 1708674623
+      Snowman_4: 2029467677
+      Snowman_5: 1818474659
+      Snowman_6: -525640394
+      Snowman_7: 373436265
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
