@@ -3,8 +3,9 @@ using UnityEngine.Tilemaps;
 
 public class SnowRemover : MonoBehaviour
 {
-    [SerializeField] private Tilemap targetTilemap;
+    [SerializeField] public Tile snowTile;
 
+    [SerializeField] private Tilemap targetTilemap;
     [SerializeField] private PlayerAnimator playerAnim;
 
     // Remove a tile at Player Position
@@ -20,6 +21,24 @@ public class SnowRemover : MonoBehaviour
         if (targetTilemap.HasTile(cellInFront))
         {
             targetTilemap.SetTile(cellInFront, null);
+        }
+
+    }
+
+    public void AddSnowTile()
+    {
+        Vector3Int playerCell = targetTilemap.WorldToCell(transform.position);
+        Vector3Int cellInFront = playerCell + GetFacingDirection();
+
+        Vector3 targetWorld = targetTilemap.GetCellCenterWorld(cellInFront);
+        Debug.DrawLine(transform.position, targetWorld, Color.red, 3f);
+        Debug.Log($"PlayerPos: {transform.position} | PlayerCell: {playerCell} | Facing: {GetFacingDirection()} | TargetCell: {cellInFront} | TargetWorld: {targetWorld}");
+
+        if (!targetTilemap.HasTile(cellInFront))
+        {
+            targetTilemap.SetTile(cellInFront, snowTile);
+            Matrix4x4 matrix = Matrix4x4.TRS(new Vector3(0, 0.1f, 0), Quaternion.identity, Vector3.one);
+            targetTilemap.SetTransformMatrix(cellInFront, matrix);
         }
 
     }

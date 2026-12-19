@@ -7,8 +7,9 @@ public class PlayerController : MonoBehaviour
 {
     public UnityEvent<Vector2> OnMovementInput;
     public UnityEvent OnFireOne;
+    public UnityEvent OnFireTwo;
 
-    [SerializeField] private InputActionReference movement, fireOne;
+    [SerializeField] private InputActionReference movement, fireOne, fireTwo;
 
     private void FixedUpdate()
     {
@@ -18,16 +19,23 @@ public class PlayerController : MonoBehaviour
     private void OnEnable()
     {
         fireOne.action.performed += PerformFireOne;
+        fireTwo.action.performed += PerformFireTwo;
     }
 
     private void OnDisable()
     {
         fireOne.action.performed -= PerformFireOne;
+        fireTwo.action.performed -= PerformFireTwo;
     }
 
     private void PerformFireOne(InputAction.CallbackContext obj)
     {
         OnFireOne?.Invoke();
+    }
+
+    private void PerformFireTwo(InputAction.CallbackContext obj)
+    {
+        OnFireTwo?.Invoke();
     }
 }
 

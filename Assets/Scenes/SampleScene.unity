@@ -31535,8 +31535,36 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  OnFireTwo:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1465855905}
+        m_TargetAssemblyTypeName: PlayerAnimator, Assembly-CSharp
+        m_MethodName: PlayerAnimAttack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1782925036}
+        m_TargetAssemblyTypeName: SnowRemover, Assembly-CSharp
+        m_MethodName: AddSnowTile
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   movement: {fileID: -8604642473485854257, guid: f1f891704a6332949843236c23c7fc85, type: 3}
   fireOne: {fileID: -9035255301653995970, guid: f1f891704a6332949843236c23c7fc85, type: 3}
+  fireTwo: {fileID: -8803964397529885006, guid: f1f891704a6332949843236c23c7fc85, type: 3}
 --- !u!114 &1782925029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31699,6 +31727,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 300924abf6067f34dacc41c98182ebf8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SnowRemover
+  snowTile: {fileID: 11400000, guid: 7b38774ecea449c48bb999098345f865, type: 2}
   targetTilemap: {fileID: 584048353}
   playerAnim: {fileID: 1465855905}
 --- !u!1 &1853942516
