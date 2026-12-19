@@ -45,4 +45,24 @@ public class PlayerAnimator : MonoBehaviour
     {
         playerAnim.SetTrigger("Attacking");        // Trigger Attacking Animation
     }
+
+    public string PlayerFacingDirection()
+    {
+        switch(moveDirection.x)
+        {
+            case 1:
+                return "Left";
+            case -1:
+                return "Right";
+        }
+        switch (moveDirection.y)
+        {
+            case 1:
+                return "Down";
+            case -1:
+                return "Up";
+        }
+        return null;
+    } 
+       
 }
