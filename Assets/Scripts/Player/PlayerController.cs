@@ -13,7 +13,11 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        OnMovementInput?.Invoke(movement.action.ReadValue<Vector2>().normalized);
+        if (!PauseController.IsGamePaused)
+        {
+            OnMovementInput?.Invoke(movement.action.ReadValue<Vector2>().normalized);
+        }
+        
     }
 
     private void OnEnable()
