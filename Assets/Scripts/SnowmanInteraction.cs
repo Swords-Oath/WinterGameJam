@@ -48,7 +48,7 @@ public class SnowmanInteraction : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.tag == "Player" && !snowmanObject.activeSelf)
+        if (collision.tag == "GroundCheck" && !snowmanObject.activeSelf)
         {
             interactNotice.SetActive(false);
             playerInArea = false;

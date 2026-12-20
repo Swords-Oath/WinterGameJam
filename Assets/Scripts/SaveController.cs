@@ -38,4 +38,9 @@ public class SaveController : MonoBehaviour
             SaveGame();
         }
     }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
 }

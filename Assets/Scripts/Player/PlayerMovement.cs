@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static Unity.U2D.Physics.PhysicsQuery;
 
 public class PlayerMovement : MonoBehaviour
 {
     public float movementSpeed = 1f;
 
     Rigidbody2D rbody;
+    Vector2 previousDir = new Vector2();
 
     private void Awake()
     {
@@ -15,12 +17,27 @@ public class PlayerMovement : MonoBehaviour
 
     public void PlayerMove(Vector2 movementInput)
     {
-        Vector2 currentPos = rbody.position;
+        // Zero out the older axis when both are held
+        if (movementInput.x != 0f && movementInput.y != 0f)
+        {
+            if(previousDir.x != 0f)
+                movementInput.x = 0f;
+            else movementInput.y = 0f;
+        }
+        else
+        {
+            previousDir = movementInput;
+        }
+
+            Vector2 currentPos = rbody.position;
         Vector2 inputVector = Vector2.ClampMagnitude(movementInput, 1);
+
+        // Adjust movement by a 45 degree angle
         Vector2 rotatedInput = new Vector2(
             inputVector.x + inputVector.y,
-            inputVector.y - inputVector.x
+            (inputVector.y - inputVector.x) * 0.5f
         ).normalized;
+
         Vector2 movement = rotatedInput * movementSpeed;
         Vector2 newPos = currentPos + movement * Time.fixedDeltaTime;
         if(movementInput != Vector2.zero) rbody.MovePosition(newPos);

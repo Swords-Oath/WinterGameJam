@@ -8,6 +8,7 @@ public class PlayerAnimator : MonoBehaviour
 {
     Animator playerAnim;
     Vector2 moveDirection = Vector2.zero;
+    Vector2 previousDir = new Vector2();
 
     [SerializeField] bool Idle;     // Used for keeping track of Player Idle State
 
@@ -31,6 +32,18 @@ public class PlayerAnimator : MonoBehaviour
             playerAnim.SetBool("Walking", true);        // Set Walking to TRUE
                 
             Idle = false;       // Idle to FALSE
+
+            // Zero out the older axis when both are held
+            if (movedir.x != 0f && movedir.y != 0f)
+            {
+                if (previousDir.x != 0f)
+                    movedir.x = 0f;
+                else movedir.y = 0f;
+            }
+            else
+            {
+                previousDir = movedir;
+            }
 
             // Set facing direction
             moveDirection = movedir;

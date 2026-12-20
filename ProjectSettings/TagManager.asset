@@ -20,7 +20,7 @@ TagManager:
   - Player
   - Snow
   - Ground_Level4
-  - 
+  - OutofBounds
   - 
   - 
   - 
@@ -47,4 +47,5 @@ TagManager:
     locked: 0
   m_RenderingLayers:
   - Default
+  - Layer 1
   m_MigratedRenderPipelines: []
