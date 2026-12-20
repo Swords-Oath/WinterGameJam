@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SaveController : MonoBehaviour
 {
@@ -37,6 +38,11 @@ public class SaveController : MonoBehaviour
         {
             SaveGame();
         }
+    }
+
+    public void StartGame(string newSceneName)
+    {
+        SceneManager.LoadScene(newSceneName);
     }
 
     public void QuitGame()

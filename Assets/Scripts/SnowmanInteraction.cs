@@ -30,7 +30,7 @@ public class SnowmanInteraction : MonoBehaviour
 
     private void PerformIntreraction(InputAction.CallbackContext obj)
     {
-        if (playerInventory.CheckSnowSupply(3))
+        if (playerInventory.CheckSnowSupply(3) && playerInArea)
         {
             OnInteract?.Invoke();
             SoundEffectManager.Play("Snowman");
