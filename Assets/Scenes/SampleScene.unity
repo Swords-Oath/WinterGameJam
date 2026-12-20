@@ -31787,7 +31787,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -1.4180001, y: -1.6540002, z: 0}
-  m_LocalScale: {x: 0.045404, y: 0.045404, z: 0.045404}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 817014310}
@@ -31826,8 +31826,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.31661713, y: 1.0583453}
-  m_Size: {x: 10.527924, y: 4.068773}
+  m_Offset: {x: -0.05, y: 0}
+  m_Size: {x: 0.84, y: 0.28}
   m_Direction: 1
 --- !u!1 &1776834919
 GameObject:
