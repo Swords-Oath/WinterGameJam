@@ -5,5 +5,4 @@ public class SaveData
 {
     //public Vector3 playerPosition;
     public Vector3 playerControllerPosition;
-
 }

@@ -6,12 +6,19 @@ public class ItemPickup : MonoBehaviour
     private int snowCounter = 0;
     public TMP_Text counterText;
 
+    [SerializeField] private CheckPenguinMission penguinMission;
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if(collision.CompareTag("Snowball") && collision.gameObject.activeSelf == true && CheckInventorySpaceFull())
         {
             collision.gameObject.SetActive(false);
             AddSnow(1);
+        }
+        else if(collision.CompareTag("Hats") && collision.gameObject.activeSelf)
+        {
+            collision.gameObject.SetActive(false);
+            penguinMission.CheckMissionState();
         }
     }
 

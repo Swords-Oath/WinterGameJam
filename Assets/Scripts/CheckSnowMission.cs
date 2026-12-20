@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CheckSnowMission : MonoBehaviour
 {
@@ -11,6 +12,16 @@ public class CheckSnowMission : MonoBehaviour
     [SerializeField] GameObject activeSnowman;
     [SerializeField] GameObject thirdSnowman;
     public NPC1 npc1;
+
+    [Header("UI Assets")]
+    [SerializeField] Image snowmanCheck;
+
+    private void Start()
+    {
+        string snowmanCheck = PlayerPrefs.GetString("Snowman", "false");
+        if(snowmanCheck == "true")
+            ChangeMissionState();
+    }
 
     public void CheckMissionState()
     {
@@ -37,10 +48,13 @@ public class CheckSnowMission : MonoBehaviour
         }
     }
 
-    private void ChangeMissionState()
+    public void ChangeMissionState()
     {
         idleSnowman.SetActive(false);
         activeSnowman.SetActive(true);
+        snowmanCheck.gameObject.SetActive(true);
+
+        PlayerPrefs.SetString("Snowman", "true");
     }
 
     private void FinishMissionState()

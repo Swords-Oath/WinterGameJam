@@ -8,6 +8,7 @@ TagManager:
   - GroundCheck
   - PlayerController
   - Snowball
+  - Hats
   layers:
   - Default
   - TransparentFX

@@ -1,3 +1,4 @@
+using Microsoft.Unity.VisualStudio.Editor;
 using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -5,6 +6,10 @@ using UnityEngine.SceneManagement;
 public class SaveController : MonoBehaviour
 {
     private string saveLocation;
+    private string snowmanMissionState;
+
+    private CheckSnowMission snowmanMissionManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,7 +25,7 @@ public class SaveController : MonoBehaviour
         {
             //playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
             playerControllerPosition = GameObject.FindGameObjectWithTag("PlayerController").transform.position
-        };
+        }; 
 
         File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData));
     }
