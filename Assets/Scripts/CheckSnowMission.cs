@@ -9,6 +9,8 @@ public class CheckSnowMission : MonoBehaviour
 
     [SerializeField] GameObject idleSnowman;
     [SerializeField] GameObject activeSnowman;
+    [SerializeField] GameObject thirdSnowman;
+    public NPC1 npc1;
 
     public void CheckMissionState()
     {
@@ -23,11 +25,27 @@ public class CheckSnowMission : MonoBehaviour
         {
             ChangeMissionState();
         }
+
+        
+    }
+
+    private void Update()
+    {
+        if (npc1.isDone)
+        {
+            FinishMissionState();
+        }
     }
 
     private void ChangeMissionState()
     {
         idleSnowman.SetActive(false);
         activeSnowman.SetActive(true);
+    }
+
+    private void FinishMissionState()
+    {
+        activeSnowman.SetActive(false);
+        thirdSnowman.SetActive(true);
     }
 }
