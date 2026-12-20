@@ -5,21 +5,18 @@ using UnityEngine.UI;
 
 public class CheckToadMission : MonoBehaviour
 {
-    
-    [SerializeField] List<GameObject> hats = new List<GameObject>();
-
     [SerializeField] GameObject idleToad;
     [SerializeField] GameObject activeToad;
     public NPC1 npc1;
 
     [Header("UI Assets")]
-    [SerializeField] Image penguinCheck;
+    [SerializeField] Image toadCheck;
 
     private void Start()
     {
-        string penguinCheck = PlayerPrefs.GetString("Penguin", "false");
-        if(penguinCheck == "true")
-            ChangeMissionState();
+        string toadCheck = PlayerPrefs.GetString("Toad", "false");
+        if(toadCheck == "true")
+            FinishMissionState();
     }
 
     public void CheckMissionState()
@@ -51,14 +48,14 @@ public class CheckToadMission : MonoBehaviour
     {
         //idlePenguin.SetActive(false);
         //activePenguin.SetActive(true);
-        //penguinCheck.gameObject.SetActive(true);
 
-        //PlayerPrefs.SetString("Penguin", "true");
     }
 
     private void FinishMissionState()
     {
         idleToad.SetActive(false);
         activeToad.SetActive(true);
+        toadCheck.gameObject.SetActive(true);
+        PlayerPrefs.SetString("Toad", "true");
     }
 }

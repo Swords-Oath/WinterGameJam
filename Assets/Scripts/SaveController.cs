@@ -54,4 +54,13 @@ public class SaveController : MonoBehaviour
     {
         Application.Quit();
     }
+
+    public void EndGameQuit()
+    {
+        PlayerPrefs.SetString("Snowman", "false");
+        PlayerPrefs.SetString("Penguin", "false");
+        PlayerPrefs.SetString("Toad", "false");
+
+        Application.Quit();
+    }
 }
