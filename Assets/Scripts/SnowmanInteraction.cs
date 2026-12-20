@@ -33,6 +33,7 @@ public class SnowmanInteraction : MonoBehaviour
         if (playerInventory.CheckSnowSupply(3))
         {
             OnInteract?.Invoke();
+            SoundEffectManager.Play("Snowman");
             playerInArea = false;
         }
     }
