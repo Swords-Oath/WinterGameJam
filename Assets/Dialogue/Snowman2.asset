@@ -15,7 +15,9 @@ MonoBehaviour:
   npcName: Snowman
   npcPortrait: {fileID: 0}
   dialogueLines:
-  - YIPEE
+  - YIPEE FRIENDS
+  - "Thank you! I\u2019ll find a way to repay you!"
+  - "Now if I use my snowman magic powers\u2026"
   autoProgressLines: 
   autoProgressDelay: 1.5
   typingSpeed: 0.05
