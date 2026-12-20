@@ -33900,7 +33900,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   movementSpeed: 2
-  footStepSpeed: 0.5
 --- !u!114 &1782925033
 MonoBehaviour:
   m_ObjectHideFlags: 0

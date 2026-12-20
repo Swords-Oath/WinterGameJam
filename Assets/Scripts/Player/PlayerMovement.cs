@@ -9,26 +9,38 @@ public class PlayerMovement : MonoBehaviour
 
     Rigidbody2D rbody;
     Vector2 previousDir = new Vector2();
-    private bool playingFootsteps = false;
-    public float footStepSpeed = 0.5f;
+    //private bool playingFootsteps = false;
+    //public float footstepSpeed = 5f;
+    //private Vector3 lastPosition;
 
     private void Awake()
     {
         rbody = GetComponent<Rigidbody2D>();
     }
 
+    private void Start()
+    {
+        //lastPosition = transform.position;
+    }
+
     void Update()
     {
-        if (PauseController.IsGamePaused)
+        /*if (PauseController.IsGamePaused)
         {
             StopFootsteps();
         }
+        
+        float distanceMoved = (transform.position - lastPosition).sqrMagnitude;
 
-        /*if(rbody.velocity.magnitude > 0 && !playingFootsteps)
+        bool isMoving = distanceMoved > 0.0001f;
+
+        lastPosition = transform.position;
+
+        if(isMoving && !playingFootsteps)
         {
             StartFootsteps();
         }
-        else if (rbody.velocity.magnitude == 0)
+        else
         {
             StopFootsteps();
         }*/
@@ -38,8 +50,7 @@ public class PlayerMovement : MonoBehaviour
     {
         // Zero out the older axis when both are held
         if (movementInput.x != 0f && movementInput.y != 0f)
-        {
-            StartFootsteps();
+        { 
             if (previousDir.x != 0f)
                 movementInput.x = 0f;
             else movementInput.y = 0f;
@@ -64,18 +75,14 @@ public class PlayerMovement : MonoBehaviour
         if (movementInput != Vector2.zero)
         {
             rbody.MovePosition(newPos);
-            StartFootsteps();
         }
-        else
-        {
-            StopFootsteps();
-        }
+        
     }
 
-    void StartFootsteps()
+    /*void StartFootsteps()
     {
         playingFootsteps = true;
-        InvokeRepeating(nameof(PlayFootstep), 0f, footStepSpeed);
+        InvokeRepeating(nameof(PlayFootstep), 0f, footstepSpeed);
     }
     
     void StopFootsteps()
@@ -87,5 +94,5 @@ public class PlayerMovement : MonoBehaviour
     void PlayFootstep()
     {
         SoundEffectManager.Play("Footstep");
-    }
+    }*/
 }
